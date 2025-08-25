@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Telecom Registration Form</title>
+  <style>
+    /* Universal box-sizing */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    /* Body with pastel brown gradient and full viewport height */
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #d7ccc8, #efebe9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #5d4037;
+      animation: fadeInBody 1s ease forwards;
+    }
+
+    /* Fade-in body animation */
+    @keyframes fadeInBody {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Glass effect form container */
+    .form-container {
+      background: rgba(245, 240, 235, 0.6);
+      border-radius: 16px;
+      padding: 30px 40px;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 8px 32px rgba(129, 94, 74, 0.15);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(193, 154, 107, 0.5);
+      animation: fadeIn 1s ease forwards;
+      opacity: 0;
+    }
+
+    /* Fade-in form container animation */
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: 0.06em;
+      color: #6d4c41;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #6d4c41;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 1rem;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      border: 2px solid rgba(170, 112, 56, 0.5);
+      background: rgba(255, 248, 240, 0.8);
+      color: #5d4037;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      box-sizing: border-box;
+      font-weight: 500;
+    }
+
+    input::placeholder {
+      color: #a37b5a;
+    }
+
+    input:focus, select:focus {
+      border-color: #bc6c25;
+      box-shadow: 0 0 8px rgba(188, 108, 37, 0.6);
+      background: #fff7f0;
+    }
+
+    /* Remove spinner for number inputs */
+    input[type=number]::-webkit-inner-spin-button, 
+    input[type=number]::-webkit-outer-spin-button { 
+      -webkit-appearance: none; 
+      margin: 0; 
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    /* Radio buttons group */
+    .radio-group {
+      margin-bottom: 25px;
+      display: flex;
+      gap: 18px;
+      color: #6d4c41;
+      font-weight: 600;
+      font-size: 1rem;
+      align-items: center;
+    }
+    .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .radio-group input[type="radio"] {
+      transform: scale(0.9);
+      accent-color: #a97456;
+      cursor: pointer;
+      margin: 0;
+    }
+    .radio-group input[type="radio"]:focus {
+      outline-offset: 2px;
+    }
+
+    /* Submit button */
+    button[type="submit"] {
+      width: 100%;
+      background: linear-gradient(45deg, #a97456, #6d4c41);
+      border: none;
+      padding: 14px;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(169, 116, 86, 0.4);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+    button[type="submit"]:hover {
+      background: linear-gradient(45deg, #6d4c41, #a97456);
+      box-shadow: 0 10px 28px rgba(169, 116, 86, 0.6);
+    }
+
+    /* Validation message style */
+    .error-message {
+      color: #b45309;
+      font-size: 0.9rem;
+      margin-top: -15px;
+      margin-bottom: 15px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container" role="main" aria-labelledby="formTitle">
+    <h1 id="formTitle">Telecom Registration</h1>
+    <form id="registrationForm" novalidate>
+      <label for="fullname">Full Name:</label>
+      <input type="text" id="fullname" name="fullname" placeholder="Enter full name" required minlength="3" />
+      <div id="fullnameError" class="error-message">Please enter at least 3 characters.</div>
+
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" placeholder="e.g. example@domain.com" required />
+      <div id="emailError" class="error-message">Please enter a valid email address.</div>
+
+      <label for="phone">Mobile Number:</label>
+      <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" pattern="[6-9]{1}[0-9]{9}" required />
+      <div id="phoneError" class="error-message">Please enter a valid 10-digit mobile number starting with 6-9.</div>
+
+      <label for="plan">Select Plan:</label>
+      <select id="plan" name="plan" required>
+        <option value="" disabled selected>-- Choose Plan --</option>
+        <option value="prepaid">Prepaid</option>
+        <option value="postpaid">Postpaid</option>
+        <option value="broadband">Broadband</option>
+      </select>
+      <div id="planError" class="error-message">Please select a plan.</div>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('registrationForm');
+
+    // Input fields and error elements
+    const fullname = document.getElementById('fullname');
+    const fullnameError = document.getElementById('fullnameError');
+
+    const email = document.getElementById('email');
+    const emailError = document.getElementById('emailError');
+
+    const phone = document.getElementById('phone');
+    const phoneError = document.getElementById('phoneError');
+
+    const plan = document.getElementById('plan');
+    const planError = document.getElementById('planError');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      // Reset all errors
+      fullnameError.style.display = 'none';
+      emailError.style.display = 'none';
+      phoneError.style.display = 'none';
+      planError.style.display = 'none';
+
+      let valid = true;
+
+      // Validate fullname (at least 3 chars)
+      if (fullname.value.trim().length < 3) {
+        fullnameError.style.display = 'block';
+        valid = false;
+      }
+
+      // Validate email with HTML5 validation
+      if (!email.checkValidity()) {
+        emailError.style.display = 'block';
+        valid = false;
+      }
+
+      // Validate phone with pattern
+      const phonePattern = /^[6-9][0-9]{9}$/;
+      if (!phonePattern.test(phone.value.trim())) {
+        phoneError.style.display = 'block';
+        valid = false;
+      }
+
+      // Validate plan selection
+      if (!plan.value) {
+        planError.style.display = 'block';
+        valid = false;
+      }
+
+      if (valid) {
+        alert('Registration successful! 🎉');
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>

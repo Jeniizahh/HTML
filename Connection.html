@@ -5,125 +5,239 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Verital Connection Form</title>
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
     body {
       font-family: Arial, sans-serif;
+      margin: 0;
       padding: 20px;
-      max-width: 500px;
-      margin: auto;
-      background: #f9f9f9;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #d8e5d4, #b5c7aa);
+      color: #3b4a2c;
     }
+
     form {
-      background: #fff;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 0 6px rgba(0,0,0,0.1);
+      background: rgba(225, 235, 205, 0.45);
+      padding: 25px 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 30px rgba(91, 109, 51, 0.24);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      max-width: 500px;
+      width: 100%;
+      position: relative;
     }
-    div {
-      margin-bottom: 15px;
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: 700;
     }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
     label {
       display: block;
       margin-bottom: 6px;
-      font-weight: bold;
+      font-weight: 600;
     }
+
     input[type="text"],
     input[type="email"],
     select,
     input[type="number"] {
       width: 100%;
-      padding: 8px;
-      box-sizing: border-box;
-      border-radius: 4px;
-      border: 1px solid #ccc;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #9fbf7f;
+      font-size: 1rem;
+      background: rgba(255 255 255 / 0.85);
+      outline: none;
     }
-    .radio-group label {
-      font-weight: normal;
-      margin-right: 15px;
+
+    input:focus,
+    select:focus {
+      border-color: #849a50;
+      box-shadow: 0 0 6px rgba(132, 154, 80, 0.5);
+      background: rgba(255 255 255 / 0.95);
     }
-    button, input[type="submit"], input[type="reset"] {
-      padding: 8px 16px;
-      margin-right: 10px;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 14px;
+
+    /* Inline Error Messages */
+    small.error-message {
+      color: #d9534f; /* red warning */
+      font-size: 0.85rem;
+      margin-top: 4px;
+      display: none;
+      text-align: left;
     }
-    input[type="submit"] {
-      background-color: #007bff;
-      color: white;
+
+    .radio-group {
+      display: flex;
+      gap: 15px;
     }
-    input[type="submit"]:hover {
-      background-color: #0056b3;
-    }
+
+    input[type="submit"],
     input[type="reset"] {
-      background-color: #6c757d;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
       color: white;
     }
-    input[type="reset"]:hover {
-      background-color: #5a6268;
+
+    input[type="submit"] {
+      background: linear-gradient(45deg, #a1bf71, #617632);
+      margin-right: 10px;
+    }
+
+    input[type="reset"] {
+      background: linear-gradient(45deg, #7e7e7e, #4b4b4b);
+    }
+
+    /* Bill Display inside the form */
+    #billDisplay {
+      margin-top: 20px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #3b4a2c;
+      background: rgba(245, 240, 235, 0.8);
+      border-radius: 10px;
+      border: 1px solid #8ea76a;
+      padding: 12px 16px;
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <h2>Verital Connection Form</h2>
-  <form id="connectionForm">
-    <div>
+  <form id="connectionForm" novalidate>
+    <h2>Verital Connection Form</h2>
+    
+    <div class="form-group">
       <label for="custname">Customer Name</label>
       <input type="text" id="custname" name="custname" placeholder="Enter the customer name" required>
+      <small id="custnameError" class="error-message">Please enter at least 3 characters.</small>
     </div>
-    <div>
+    
+    <div class="form-group">
       <label for="email">Customer Email</label>
       <input type="email" id="email" name="email" placeholder="abc@gmail.com" required>
+      <small id="emailError" class="error-message">Please enter a valid email.</small>
     </div>
-    <div>
+    
+    <div class="form-group">
       <label for="mobile">Telephone / Mobile Number</label>
-      <input type="text" id="mobile" name="mobile" placeholder="Enter the Mobile Number" required pattern="[987][0-9]{9}" 
-             title="Mobile number must start with 9, 8, or 7 and be exactly 10 digits">
+      <input type="text" id="mobile" name="mobile" placeholder="Enter the Mobile Number" 
+             required pattern="[987][0-9]{9}">
+      <small id="mobileError" class="error-message">Please enter valid 10-digit mobile starting with 9,8,7.</small>
     </div>
-    <div>
+    
+    <div class="form-group">
       <label for="connectiontype">Connection Type</label>
       <select id="connectiontype" name="conntype" required>
         <option value="">Select</option>
-        <option id="Pre" value="Prepaid">Prepaid</option>
-        <option id="Post" value="Postpaid">Postpaid</option>
+        <option value="Prepaid">Prepaid</option>
+        <option value="Postpaid">Postpaid</option>
       </select>
+      <small id="connectiontypeError" class="error-message">Please select a connection type.</small>
     </div>
-    <div>
+    
+    <div class="form-group">
       <label>Scheme Name</label>
       <div class="radio-group">
-        <label><input type="radio" id="scheme1" name="scheme" value="Local" required> Local</label>
-        <label><input type="radio" id="scheme2" name="scheme" value="STD"> STD</label>
-        <label><input type="radio" id="scheme3" name="scheme" value="FullTalkTime"> FullTalkTime</label>
+        <label><input type="radio" name="scheme" value="Local" required> Local</label>
+        <label><input type="radio" name="scheme" value="STD"> STD</label>
+        <label><input type="radio" name="scheme" value="FullTalkTime"> FullTalkTime</label>
       </div>
+      <small id="schemeError" class="error-message">Please select a scheme.</small>
     </div>
-    <div>
+    
+    <div class="form-group">
       <label for="duration">Connection Duration (months)</label>
       <input type="number" id="duration" name="duration" min="1" max="12" required>
+      <small id="durationError" class="error-message">Please enter duration (1-12 months).</small>
     </div>
+    
     <div>
-      <input type="submit" id="submit" value="Calculate Bill">
-      <input type="reset" id="clear" value="Reset">
+      <input type="submit" value="Calculate Bill" />
+      <input type="reset" value="Reset" />
     </div>
+
+    <!-- ✅ Bill inside the form -->
+    <div id="billDisplay"></div>
   </form>
 
   <script>
-    // A simple example to calculate bill amount on Submit button
-    // (Assuming some scheme rates per month for demonstration)
-    document.getElementById('connectionForm').addEventListener('submit', function(e) {
-      e.preventDefault(); // prevent actual form submission
+    const form = document.getElementById('connectionForm');
+    const billDisplay = document.getElementById('billDisplay');
 
-      const duration = Number(document.getElementById('duration').value);
-      const scheme = document.querySelector('input[name="scheme"]:checked').value;
+    const errors = {
+      custname: document.getElementById('custnameError'),
+      email: document.getElementById('emailError'),
+      mobile: document.getElementById('mobileError'),
+      connectiontype: document.getElementById('connectiontypeError'),
+      scheme: document.getElementById('schemeError'),
+      duration: document.getElementById('durationError')
+    };
 
-      // Define some simple monthly rates for each scheme
-      let rate = 0;
-      if (scheme === 'Local') rate = 100;
-      else if (scheme === 'STD') rate = 150;
-      else if (scheme === 'FullTalkTime') rate = 200;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
 
-      const billAmount = duration * rate;
+      Object.values(errors).forEach(err => err.style.display = 'none');
+      billDisplay.textContent = '';
 
-      alert('Connection Bill Amount: ₹' + billAmount);
+      let valid = true;
+
+      if (form.custname.value.trim().length < 3) {
+        errors.custname.style.display = 'block';
+        valid = false;
+      }
+
+      if (!form.email.checkValidity()) {
+        errors.email.style.display = 'block';
+        valid = false;
+      }
+
+      const mobileVal = form.mobile.value.trim();
+      if (!/^[987][0-9]{9}$/.test(mobileVal)) {
+        errors.mobile.style.display = 'block';
+        valid = false;
+      }
+
+      if (!form.conntype.value) {
+        errors.connectiontype.style.display = 'block';
+        valid = false;
+      }
+
+      if (![...form.scheme].some(input => input.checked)) {
+        errors.scheme.style.display = 'block';
+        valid = false;
+      }
+
+      const dur = Number(form.duration.value);
+      if (!dur || dur < 1 || dur > 12) {
+        errors.duration.style.display = 'block';
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      const scheme = [...form.scheme].find(input => input.checked).value;
+      let rate = {Local:100, STD:150, FullTalkTime:200}[scheme];
+      const billAmount = dur * rate;
+
+      billDisplay.textContent = `Connection Bill Amount: ₹${billAmount}`;
+    });
+
+    form.addEventListener('reset', () => {
+      Object.values(errors).forEach(err => err.style.display = 'none');
+      billDisplay.textContent = '';
     });
   </script>
 </body>

@@ -1,75 +1,60 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
   <title>Plans - Telecom</title>
   <style>
+    * {margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",sans-serif;}
     body {
-      font-family: Arial, sans-serif;
-      background: #f0f2f5;
-      margin: 0;
-      padding: 20px;
+      min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+      background:linear-gradient(135deg,#d9e4f5,#f6f9fc,#fdf1f1);padding:40px;
     }
-    .container {
-      max-width: 800px;
-      margin: auto;
-      background: white;
-      padding: 20px 30px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    h2 {margin-bottom:30px;color:#374151;font-weight:700;}
+    .plans {display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;width:100%;max-width:900px;}
+    .card {
+      background:rgba(255,255,255,0.35);
+      padding:25px;border-radius:18px;text-align:center;
+      backdrop-filter:blur(12px);box-shadow:0 8px 32px rgba(31,38,135,0.15);
+      transition:0.3s;
     }
-    h2 {
-      text-align: center;
-      margin-bottom: 20px;
+    .card:hover {transform:translateY(-8px);box-shadow:0 12px 28px rgba(124,58,237,0.3);}
+    .price {font-size:2rem;font-weight:700;color:#5b21b6;margin:10px 0;}
+    .card button {
+      margin-top:15px;padding:10px 20px;border:none;border-radius:12px;
+      font-weight:600;cursor:pointer;
+      background:linear-gradient(45deg,#7c3aed,#5b21b6);color:white;
+      box-shadow:0 6px 18px rgba(124,58,237,0.35);transition:0.3s;
     }
-    .plan {
-      border: 1px solid #ddd;
-      border-radius: 6px;
-      padding: 15px 20px;
-      margin-bottom: 15px;
-    }
-    .plan h3 {
-      margin-top: 0;
-      color: #007bff;
-    }
-    nav {
-      margin-bottom: 20px;
-      text-align: center;
-    }
-    nav a {
-      margin: 0 15px;
-      color: #007bff;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    nav a:hover {
-      text-decoration: underline;
-    }
+    .card button:hover {background:linear-gradient(45deg,#5b21b6,#7c3aed);}
+    .links {margin-top:30px;font-size:0.9rem;color:#374151;text-align:center;}
+    .links a {color:#7c3aed;text-decoration:none;font-weight:600;}
+    .links a:hover {text-decoration:underline;color:#5b21b6;}
   </style>
 </head>
 <body>
-  <nav>
-    <a href="index.html">Login</a> | 
-    <a href="register.html">Register</a> | 
-    <a href="plans.html">Plans</a>
-  </nav>
-  
-  <div class="container">
-    <h2>Our Connection Plans</h2>
-
-    <div class="plan">
-      <h3>Basic Plan</h3>
-      <p>Unlimited calls, 5GB data, Monthly ₹199</p>
+  <h2>Choose Your Plan</h2>
+  <div class="plans">
+    <div class="card">
+      <h3>Basic</h3>
+      <p class="price">₹199</p>
+      <p>1GB/day • 28 days validity</p>
+      
     </div>
-
-    <div class="plan">
-      <h3>Standard Plan</h3>
-      <p>Unlimited calls, 15GB data, Monthly ₹399</p>
+    <div class="card">
+      <h3>Standard</h3>
+      <p class="price">₹399</p>
+      <p>1.5GB/day • 56 days validity</p>
+      
     </div>
-
-    <div class="plan">
-      <h3>Premium Plan</h3>
-      <p>Unlimited calls, Unlimited data, Monthly ₹699</p>
+    <div class="card">
+      <h3>Premium</h3>
+      <p class="price">₹599</p>
+      <p>2GB/day • 84 days validity</p>
+      
     </div>
+  </div>
+  <div class="links">
+    <p><a href="index.html">Login</a> • <a href="register.html">Register</a></p>
   </div>
 </body>
 </html>

@@ -5,36 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MNP Request Form</title>
   <style>
-    /* Previous CSS styles remain the same */
     body {
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f0f0f0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #fdf2f8, #e0f7fa, #f3e8ff);
     }
 
     .card {
-      background: white;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-      padding: 20px 30px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      padding: 30px;
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       box-sizing: border-box;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
     }
 
     h2 {
       text-align: center;
       margin-bottom: 20px;
+      font-size: 24px;
+      color: #6a4c93;
     }
 
     label {
       display: block;
-      margin-bottom: 5px;
-      font-weight: bold;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #444;
+      font-size: 14px;
     }
 
     input[type="text"],
@@ -42,47 +50,68 @@
     select,
     textarea {
       width: 100%;
-      padding: 8px;
-      margin-bottom: 15px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
       box-sizing: border-box;
       font-size: 14px;
+      background: #fafafa;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #a5b4fc;
+      box-shadow: 0 0 6px rgba(165, 180, 252, 0.4);
+      background: #ffffff;
+    }
+
+    .error {
+      color: #d32f2f;
+      font-size: 12px;
+      margin-bottom: 10px;
+      display: none;
     }
 
     textarea {
       resize: vertical;
-      min-height: 60px;
+      min-height: 70px;
     }
 
     button {
       width: 100%;
-      background-color: #007bff;
+      background: linear-gradient(135deg, #a5b4fc, #f9a8d4);
       color: white;
-      padding: 10px 0;
+      padding: 12px 0;
       border: none;
-      border-radius: 4px;
+      border-radius: 8px;
       font-size: 16px;
       cursor: pointer;
-      transition: background-color 0.3s ease;
+      font-weight: bold;
+      transition: opacity 0.3s ease, transform 0.2s ease;
+      margin-top: 10px;
     }
 
     button:hover {
-      background-color: #0056b3;
+      opacity: 0.9;
+      transform: scale(1.02);
     }
 
     .thanks-message {
       display: none;
       text-align: center;
       margin-top: 15px;
-      color: green;
+      color: #2e7d32;
       font-weight: bold;
+      font-size: 15px;
     }
 
-    /* Responsive */
-    @media (max-width: 420px) {
+    @media (max-width: 480px) {
       .card {
-        padding: 15px 20px;
+        padding: 20px;
       }
     }
   </style>
@@ -91,12 +120,14 @@
 
   <div class="card">
     <h2>MNP Request Form</h2>
-    <form id="mnpForm">
+    <form id="mnpForm" novalidate>
       <label for="fullname">Full Name</label>
       <input type="text" id="fullname" name="fullname" required />
+      <div class="error" id="fullnameError">Please enter your full name</div>
 
       <label for="mobile">Mobile Number</label>
       <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" placeholder="10 digit number" required />
+      <div class="error" id="mobileError">Enter a valid 10-digit mobile number</div>
 
       <label for="current-operator">Current Operator</label>
       <select id="current-operator" name="current-operator" required>
@@ -105,6 +136,7 @@
         <option value="Operator B">Operator B</option>
         <option value="Operator C">Operator C</option>
       </select>
+      <div class="error" id="currentOpError">Please select your current operator</div>
 
       <label for="new-operator">New Operator</label>
       <select id="new-operator" name="new-operator" required>
@@ -113,9 +145,11 @@
         <option value="Operator Y">Operator Y</option>
         <option value="Operator Z">Operator Z</option>
       </select>
+      <div class="error" id="newOpError">Please select a new operator</div>
 
       <label for="reason">Reason for Porting</label>
       <textarea id="reason" name="reason" placeholder="Explain the reason" required></textarea>
+      <div class="error" id="reasonError">Please enter your reason</div>
 
       <button type="submit">Submit</button>
     </form>
@@ -126,10 +160,82 @@
   const form = document.getElementById('mnpForm');
   const thanksMessage = document.getElementById('thanksMessage');
 
+  const fullname = document.getElementById('fullname');
+  const mobile = document.getElementById('mobile');
+  const currentOp = document.getElementById('current-operator');
+  const newOp = document.getElementById('new-operator');
+  const reason = document.getElementById('reason');
+
+  const fullnameError = document.getElementById('fullnameError');
+  const mobileError = document.getElementById('mobileError');
+  const currentOpError = document.getElementById('currentOpError');
+  const newOpError = document.getElementById('newOpError');
+  const reasonError = document.getElementById('reasonError');
+
+  function validateFullname() {
+    if (fullname.value.trim() === "") {
+      fullnameError.style.display = "block";
+      return false;
+    } else {
+      fullnameError.style.display = "none";
+      return true;
+    }
+  }
+
+  function validateMobile() {
+    const regex = /^[0-9]{10}$/;
+    if (!regex.test(mobile.value)) {
+      mobileError.style.display = "block";
+      return false;
+    } else {
+      mobileError.style.display = "none";
+      return true;
+    }
+  }
+
+  function validateCurrentOp() {
+    if (currentOp.value === "") {
+      currentOpError.style.display = "block";
+      return false;
+    } else {
+      currentOpError.style.display = "none";
+      return true;
+    }
+  }
+
+  function validateNewOp() {
+    if (newOp.value === "") {
+      newOpError.style.display = "block";
+      return false;
+    } else {
+      newOpError.style.display = "none";
+      return true;
+    }
+  }
+
+  function validateReason() {
+    if (reason.value.trim() === "") {
+      reasonError.style.display = "block";
+      return false;
+    } else {
+      reasonError.style.display = "none";
+      return true;
+    }
+  }
+
+  fullname.addEventListener("input", validateFullname);
+  mobile.addEventListener("input", validateMobile);
+  currentOp.addEventListener("change", validateCurrentOp);
+  newOp.addEventListener("change", validateNewOp);
+  reason.addEventListener("input", validateReason);
+
   form.addEventListener('submit', function(event) {
-    event.preventDefault();  // Prevent actual form submission
-    thanksMessage.style.display = 'block'; // Show success message
-    form.reset(); // Optional: clear the form fields
+    event.preventDefault();
+    const isValid = validateFullname() & validateMobile() & validateCurrentOp() & validateNewOp() & validateReason();
+    if (isValid) {
+      thanksMessage.style.display = 'block';
+      form.reset();
+    }
   });
 </script>
 

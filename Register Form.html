@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register - Telecom</title>
+  <style>
+    * {margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",sans-serif;}
+    body {
+      height:100vh;display:flex;justify-content:center;align-items:center;
+      background:linear-gradient(135deg,#d9e4f5,#f6f9fc,#fdf1f1);
+    }
+    .container {
+      background:rgba(255,255,255,0.35);
+      padding:40px 50px;border-radius:20px;
+      backdrop-filter:blur(12px);box-shadow:0 8px 32px rgba(31,38,135,0.15);
+      width:380px;text-align:center;animation:fadeIn 1s ease-in-out;
+    }
+    h2 {margin-bottom:25px;color:#374151;font-weight:700;}
+    input {width:100%;padding:12px 15px;margin:12px 0;border-radius:12px;
+      border:2px solid rgba(107,114,128,0.35);background:rgba(255,255,255,0.65);
+      font-size:1rem;transition:0.3s;}
+    input:focus {border-color:#7c3aed;box-shadow:0 0 10px rgba(124,58,237,0.4);outline:none;}
+    button {
+      width:100%;padding:14px;margin-top:15px;border:none;border-radius:12px;
+      font-size:1rem;font-weight:600;cursor:pointer;
+      background:linear-gradient(45deg,#7c3aed,#5b21b6);color:white;
+      box-shadow:0 6px 18px rgba(124,58,237,0.35);transition:0.3s;
+    }
+    button:hover {background:linear-gradient(45deg,#5b21b6,#7c3aed);}
+    .links {margin-top:20px;font-size:0.9rem;color:#374151;}
+    .links a {color:#7c3aed;text-decoration:none;font-weight:600;}
+    .links a:hover {text-decoration:underline;color:#5b21b6;}
+    @keyframes fadeIn {from{opacity:0;transform:translateY(-20px);}to{opacity:1;}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Create Account</h2>
+    <form id="registerForm">
+      <input type="text" id="fullname" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="text" id="username" placeholder="Username" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <input type="password" id="confirm" placeholder="Confirm Password" required />
+      <button type="submit">Register</button>
+    </form>
+    <div class="links">
+      <p>Already have an account? <a href="index.html">Login</a></p>
+      <p>Check our <a href="plans.html">Plans</a></p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+      e.preventDefault(); 
+
+      const pass = document.getElementById("password").value;
+      const confirm = document.getElementById("confirm").value;
+
+      if(pass === confirm){
+        alert("Registration Successful");
+        window.location.href = "plans.html"; // redirect to plans
+      } else {
+        alert("Passwords do not match");
+      }
+    });
+  </script>
+</body>
+</html>
