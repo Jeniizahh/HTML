@@ -3,35 +3,197 @@
 <head>
   <title>CRBT Subscription</title>
   <style>
-    body { font-family: Arial; padding: 20px; }
-    .status { background: #007bff; color: white; padding: 10px; margin-bottom: 20px; }
-    .tune { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; }
-    button { margin-right: 5px; cursor: pointer; }
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+      background: linear-gradient(-45deg, #5c4970, #a1bdec, #cf7c90, #e77a66);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      position: relative;
+    }
+    @keyframes gradientShift {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .container {
+      position: relative;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 30px 40px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      z-index: 10;
+      text-shadow: 0 1px 5px rgba(0,0,0,0.8);
+    }
+
+    .status {
+      background: linear-gradient(45deg, #ff416c, #ff4b2b);
+      padding: 20px;
+      font-weight: 700;
+      font-size: 1.3rem;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(255, 75, 43, 0.6);
+      user-select: none;
+      letter-spacing: 0.05em;
+    }
+
+    .tune {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 20px 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #fff;
+    }
+    .tune:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 12px 35px rgba(255, 75, 43, 0.8);
+    }
+    .tune p {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+    button {
+      background: linear-gradient(45deg, #ff416c, #ff4b2b);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 40px;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-right: 15px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 75, 43, 0.7);
+      transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
+      user-select: none;
+      min-width: 100px;
+    }
+    button:hover {
+      background: linear-gradient(45deg, #ff4b2b, #ff416c);
+      box-shadow: 0 10px 30px rgba(255, 65, 40, 0.95);
+      transform: scale(1.1);
+    }
+    button:focus {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(255, 65, 40, 0.95);
+    }
+    @media (max-width: 600px) {
+      body {
+        padding: 20px 10px;
+      }
+      .container {
+        padding: 20px;
+      }
+      button {
+        margin-bottom: 10px;
+        width: 100%;
+      }
+    }
+
+    /* Floating music & heart symbols */
+    .symbol {
+      position: fixed;
+      font-size: 24px;
+      opacity: 0.8;
+      animation-name: floatUp;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      pointer-events: none;
+      user-select: none;
+      mix-blend-mode: screen;
+      color: #fff5f7;
+      filter: drop-shadow(0 0 2px #ff4b5c);
+      z-index: 0;
+    }
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="status" id="status">Your Current Tune: None</div>
 
-  <div class="tune">
-    <p><b>Shape of You</b> - Ed Sheeran</p>
-    <button onclick="alert('Playing preview...')">Preview</button>
-    <button onclick="subscribe('Shape of You')">Subscribe</button>
-    <button onclick="unsubscribe()">Unsubscribe</button>
+  <div class="container">
+    <div class="status" id="status">Your Current Tune: None</div>
+
+    <div class="tune">
+      <p><b>Shape of You</b> - Ed Sheeran</p>
+      <button onclick="alert('Playing preview...')">Preview</button>
+      <button onclick="subscribe('Shape of You')">Subscribe</button>
+      <button onclick="unsubscribe()">Unsubscribe</button>
+    </div>
+
+    <div class="tune">
+      <p><b>Blinding Lights</b> - The Weeknd</p>
+      <button onclick="alert('Playing preview...')">Preview</button>
+      <button onclick="subscribe('Blinding Lights')">Subscribe</button>
+      <button onclick="unsubscribe()">Unsubscribe</button>
+    </div>
+
+    <div class="tune">
+      <p><b>Levitating</b> - Dua Lipa</p>
+      <button onclick="alert('Playing preview...')">Preview</button>
+      <button onclick="subscribe('Levitating')">Subscribe</button>
+      <button onclick="unsubscribe()">Unsubscribe</button>
+    </div>
+
+    <div class="tune">
+      <p><b>West Coast</b> - Lana Del Ray</p>
+      <button onclick="alert('Playing preview...')">Preview</button>
+      <button onclick="subscribe('West Coast')">Subscribe</button>
+      <button onclick="unsubscribe()">Unsubscribe</button>
+    </div>
   </div>
 
-  <div class="tune">
-    <p><b>Blinding Lights</b> - The Weeknd</p>
-    <button onclick="alert('Playing preview...')">Preview</button>
-    <button onclick="subscribe('Blinding Lights')">Subscribe</button>
-    <button onclick="unsubscribe()">Unsubscribe</button>
-  </div>
+  <!-- Floating symbols -->
+  <div class="symbol" style="left: 10%; animation-duration: 7s; animation-delay: 0s;">&#9835;</div>
+  <div class="symbol" style="left: 20%; animation-duration: 10s; animation-delay: 3s;">&#127926;</div>
+  <div class="symbol" style="left: 35%; animation-duration: 8s; animation-delay: 2s;">&#9833;</div>
+  <div class="symbol" style="left: 50%; animation-duration: 9s; animation-delay: 1s;">&#9839;</div>
 
-  <div class="tune">
-    <p><b>Levitating</b> - Dua Lipa</p>
-    <button onclick="alert('Playing preview...')">Preview</button>
-    <button onclick="subscribe('Levitating')">Subscribe</button>
-    <button onclick="unsubscribe()">Unsubscribe</button>
-  </div>
+  <div class="symbol" style="left: 15%; animation-duration: 6s; animation-delay: 1s; color: #ff4b5c;">&#10084;</div>
+  <div class="symbol" style="left: 30%; animation-duration: 11s; animation-delay: 2.5s; color: #ff6f91;">&#10084;</div>
+  <div class="symbol" style="left: 45%; animation-duration: 7s; animation-delay: 4s; color: #f44336;">&#10084;</div>
+  <div class="symbol" style="left: 65%; animation-duration: 8s; animation-delay: 0.5s; color: #ff2e63;">&#10084;</div>
+
+   <!-- Floating symbols -->
+  <div class="symbol" style="right: 10%; animation-duration: 7s; animation-delay: 0s;">&#9835;</div>
+  <div class="symbol" style="right: 20%; animation-duration: 10s; animation-delay: 3s;">&#127926;</div>
+  <div class="symbol" style="right: 35%; animation-duration: 8s; animation-delay: 2s;">&#9833;</div>
+  <div class="symbol" style="right: 50%; animation-duration: 9s; animation-delay: 1s;">&#9839;</div>
+
+  <div class="symbol" style="right: 15%; animation-duration: 6s; animation-delay: 1s; color: #ff4b5c;">&#10084;</div>
+  <div class="symbol" style="right: 30%; animation-duration: 11s; animation-delay: 2.5s; color: #ff6f91;">&#10084;</div>
+  <div class="symbol" style="right: 45%; animation-duration: 7s; animation-delay: 4s; color: #f44336;">&#10084;</div>
+  <div class="symbol" style="right: 65%; animation-duration: 8s; animation-delay: 0.5s; color: #ff2e63;">&#10084;</div>
 
   <script>
     function subscribe(tune) {
@@ -43,5 +205,6 @@
       alert('Unsubscribed.');
     }
   </script>
+
 </body>
 </html>
