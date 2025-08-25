@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student List</title>
+</head>
+<body>
+  <h2>Student List</h2>
+  <ul id="studentList"></ul>
+  <button onclick="addStudent()">Add Student</button>
+
+  <script>
+    // Initial array of 5 students
+    let students = ["Alice", "Bob", "Charlie", "David", "Emma"];
+
+    // Function to render students
+    function renderList() {
+      const list = document.getElementById("studentList");
+      list.innerHTML = students.map(s => `<li>${s}</li>`).join("");
+    }
+
+    // Function to add new student
+    function addStudent() {
+      let name = prompt("Enter student name:");
+      if (name) {
+        students.push(name);
+        renderList();
+      }
+    }
+
+    // Show the initial list
+    renderList();
+  </script>
+</body>
+</html>

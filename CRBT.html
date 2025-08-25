@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CRBT Subscription</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .status { background: #007bff; color: white; padding: 10px; margin-bottom: 20px; }
+    .tune { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; }
+    button { margin-right: 5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="status" id="status">Your Current Tune: None</div>
+
+  <div class="tune">
+    <p><b>Shape of You</b> - Ed Sheeran</p>
+    <button onclick="alert('Playing preview...')">Preview</button>
+    <button onclick="subscribe('Shape of You')">Subscribe</button>
+    <button onclick="unsubscribe()">Unsubscribe</button>
+  </div>
+
+  <div class="tune">
+    <p><b>Blinding Lights</b> - The Weeknd</p>
+    <button onclick="alert('Playing preview...')">Preview</button>
+    <button onclick="subscribe('Blinding Lights')">Subscribe</button>
+    <button onclick="unsubscribe()">Unsubscribe</button>
+  </div>
+
+  <div class="tune">
+    <p><b>Levitating</b> - Dua Lipa</p>
+    <button onclick="alert('Playing preview...')">Preview</button>
+    <button onclick="subscribe('Levitating')">Subscribe</button>
+    <button onclick="unsubscribe()">Unsubscribe</button>
+  </div>
+
+  <script>
+    function subscribe(tune) {
+      document.getElementById('status').textContent = 'Your Current Tune: ' + tune;
+      alert('Subscribed to ' + tune);
+    }
+    function unsubscribe() {
+      document.getElementById('status').textContent = 'Your Current Tune: None';
+      alert('Unsubscribed.');
+    }
+  </script>
+</body>
+</html>

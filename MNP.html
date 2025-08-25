@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MNP Request Form</title>
+  <style>
+    /* Previous CSS styles remain the same */
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      padding: 20px 30px;
+      width: 100%;
+      max-width: 400px;
+      box-sizing: border-box;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    button {
+      width: 100%;
+      background-color: #007bff;
+      color: white;
+      padding: 10px 0;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .thanks-message {
+      display: none;
+      text-align: center;
+      margin-top: 15px;
+      color: green;
+      font-weight: bold;
+    }
+
+    /* Responsive */
+    @media (max-width: 420px) {
+      .card {
+        padding: 15px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>MNP Request Form</h2>
+    <form id="mnpForm">
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" name="fullname" required />
+
+      <label for="mobile">Mobile Number</label>
+      <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" placeholder="10 digit number" required />
+
+      <label for="current-operator">Current Operator</label>
+      <select id="current-operator" name="current-operator" required>
+        <option value="">Select</option>
+        <option value="Operator A">Operator A</option>
+        <option value="Operator B">Operator B</option>
+        <option value="Operator C">Operator C</option>
+      </select>
+
+      <label for="new-operator">New Operator</label>
+      <select id="new-operator" name="new-operator" required>
+        <option value="">Select</option>
+        <option value="Operator X">Operator X</option>
+        <option value="Operator Y">Operator Y</option>
+        <option value="Operator Z">Operator Z</option>
+      </select>
+
+      <label for="reason">Reason for Porting</label>
+      <textarea id="reason" name="reason" placeholder="Explain the reason" required></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+    <div class="thanks-message" id="thanksMessage">Submitted Successfully!</div>
+  </div>
+
+<script>
+  const form = document.getElementById('mnpForm');
+  const thanksMessage = document.getElementById('thanksMessage');
+
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();  // Prevent actual form submission
+    thanksMessage.style.display = 'block'; // Show success message
+    form.reset(); // Optional: clear the form fields
+  });
+</script>
+
+</body>
+</html>

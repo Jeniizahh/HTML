@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Card</title>
+  <style>
+    /* Center the card */
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    /* Card design */
+    .card {
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      width: 250px;
+    }
+
+    .card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+    }
+
+    .card button {
+      margin-top: 15px;
+      padding: 8px 12px;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+      background-color: #007bff;
+      color: white;
+    }
+
+    /* Light Mode */
+    body.light {
+      background-color: #f0f0f0;
+    }
+    .light .card {
+      background-color: white;
+      color: black;
+    }
+
+    /* Dark Mode */
+    body.dark {
+      background-color: #222;
+    }
+    .dark .card {
+      background-color: #333;
+      color: white;
+    }
+  </style>
+</head>
+<body class="light">
+  <div class="card">
+    <img src="c:\Users\Verizon\Downloads\1000086932.jpg"alt="Profile">
+    <h2>Maria Ashwini</h2>
+    <p>Trainer</p>
+    <button onclick="toggleTheme()">Toggle Theme</button>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      document.body.classList.toggle("light");
+    }
+  </script>
+</body>
+</html>
